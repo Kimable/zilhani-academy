@@ -1,0 +1,130 @@
+---
+import Base from '../layouts/Base.astro';
+
+const options = [
+  {
+    name: 'Online Classes',
+    price: 'KES 1,000',
+    best: 'Flexible scheduling, international students, and learners who prefer studying from home.',
+    variant: 'online',
+  },
+  {
+    name: 'Physical (In-Person) Classes',
+    price: 'KES 1,500',
+    best: 'Hands-on, face-to-face learning and direct mentorship.',
+    variant: 'physical',
+  },
+];
+
+const included = [
+  { title: '100% Personalized Lesson Plans', text: 'Curated around the student’s abilities, gaps, and syllabus requirements.' },
+  { title: 'Targeted Weakness Recovery', text: 'Ongoing assessment to identify stumbling blocks early and turn them into strengths.' },
+  { title: 'Dedicated, Empathetic Tutors', text: 'Educators committed to daily self-improvement and globally recognized best practices.' },
+  { title: 'All Cambridge Levels Covered', text: 'Primary, Lower Secondary, IGCSE, and A-Level (including homeschooling learners).' },
+];
+---
+<Base
+  title="Pricing | Zilhani Academy"
+  description="Simple, transparent Cambridge tuition rates. Online classes from KES 1,000 per hour and in-person classes in Nairobi from KES 1,500 per hour. No hidden fees."
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <h1>Simple, Transparent Tuition Rates.</h1>
+      <p class="lead">Quality, personalized Cambridge tuition with straightforward hourly pricing and no hidden fees.</p>
+    </div>
+  </section>
+
+  <!-- PRICING OPTIONS -->
+  <section class="options">
+    <div class="wrap options-grid">
+      {options.map((o) => (
+        <article class={`option ${o.variant}`}>
+          <h2>{o.name}</h2>
+          <p class="price"><span class="amount">{o.price}</span> <span class="unit">/ hour</span></p>
+          <p class="best-label">Best for</p>
+          <p class="best">{o.best}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- WHAT'S INCLUDED -->
+  <section class="included">
+    <div class="wrap included-grid">
+      <h2>What’s Included in Every Class</h2>
+      <ul>
+        {included.map((i) => (
+          <li>
+            <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+              <circle cx="16" cy="16" r="16" fill="#ff6551" />
+              <path d="M9 16.5l4.8 4.8L23 11.5" fill="none" stroke="#1a2445" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div>
+              <h3>{i.title}</h3>
+              <p>{i.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- BOTTOM NOTE & CTA -->
+  <section class="cta">
+    <div class="wrap cta-box">
+      <div>
+        <h2>Not sure which option or schedule is right for you?</h2>
+        <p>Tell us about your learner’s level, subjects, and goals, and we’ll recommend a tailored tuition plan.</p>
+      </div>
+      <a class="btn btn-navy" href="/contact">Request a Custom Plan</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* HERO */
+  .hero { background: var(--navy); color: var(--white); padding-block: clamp(3.5rem, 8vw, 6rem) clamp(5.5rem, 11vw, 8.5rem); }
+  h1 { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 800; max-width: 16ch; }
+  .lead { margin-top: 1.25rem; font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: #d6dcf1; max-width: 52ch; }
+
+  /* OPTIONS overlap the hero */
+  .options { margin-top: clamp(-5rem, -7vw, -3.5rem); position: relative; }
+  .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: stretch; }
+  .option { padding: clamp(1.75rem, 3.5vw, 2.75rem); border-radius: var(--radius); display: flex; flex-direction: column; }
+  .option.online { background: var(--white); border: 2px solid var(--navy); color: var(--ink); }
+  .option.physical { background: var(--navy-deep); color: var(--white); border: 2px solid var(--navy-deep); }
+  .option h2 { font-size: clamp(1.4rem, 2.2vw, 1.75rem); font-weight: 700; }
+  .online h2 { color: var(--navy); }
+  .price { margin-top: 1.25rem; display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
+  .amount { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.6rem, 5vw, 4rem); line-height: 1; letter-spacing: -0.03em; }
+  .online .amount { color: var(--navy); }
+  .physical .amount { color: var(--coral); }
+  .unit { font-size: 1.2rem; font-weight: 600; opacity: .8; }
+  .best-label { margin-top: 1.75rem; padding-top: 1.25rem; font-weight: 700; border-top: 2px solid currentColor; border-color: rgba(128,138,170,.35); }
+  .best { margin-top: .35rem; color: var(--ink-soft); max-width: 38ch; }
+  .physical .best { color: #d6dcf1; }
+
+  /* INCLUDED */
+  .included { padding-block: clamp(4rem, 9vw, 7rem); }
+  .included-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  h2 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); font-weight: 800; color: var(--navy); }
+  .included ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.75rem; }
+  .included li { display: grid; grid-template-columns: 32px 1fr; gap: 1.1rem; }
+  .included li svg { margin-top: .15rem; }
+  .included h3 { font-size: 1.3rem; color: var(--navy); }
+  .included li p { margin-top: .3rem; color: var(--ink-soft); }
+  .included-grid > h2 { position: sticky; top: 110px; max-width: 14ch; }
+
+  /* CTA */
+  .cta { background: var(--coral); padding-block: clamp(3.5rem, 7vw, 5.5rem); }
+  .cta-box { display: grid; grid-template-columns: 1fr auto; gap: 2.5rem; align-items: center; }
+  .cta h2 { color: var(--navy-deep); max-width: 22ch; }
+  .cta p { margin-top: 1rem; color: var(--navy-deep); max-width: 60ch; font-weight: 500; }
+
+  @media (max-width: 860px) {
+    .options-grid, .included-grid, .cta-box { grid-template-columns: 1fr; }
+    .included-grid > h2 { position: static; }
+    .cta-box .btn { justify-self: start; }
+  }
+</style>

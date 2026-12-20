@@ -1,0 +1,45 @@
+---
+import Logo from './Logo.astro';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap grid">
+    <div class="about">
+      <Logo onDark height={84} />
+      <p class="tag">Learn. Thrive. Have Fun.</p>
+      <p class="small">Personalized Cambridge tuition, in-person across Nairobi and online</p>
+    </div>
+    <nav aria-label="Footer">
+      <h2>Explore</h2>
+      <ul>
+        <li><a href="/pricing">Pricing</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/homeschooling">Homeschooling</a></li>
+        <li><a href="/subjects">Subjects</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Get in touch</h2>
+      <ul>
+        <li><a href="mailto:hello@zilhaniacademy.com">hello@zilhaniacademy.com</a></li>
+        <li><a href="tel:+254799558880">0799 558880</a></li>
+        <li><a href="https://www.zilhaniacademy.com">www.zilhaniacademy.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal">© {year} Zilhani Academy. All rights reserved.</div>
+</footer>
+
+<style>
+  .site-footer { background: var(--navy-deep); color: #cfd6ee; padding: 4rem 0 2rem; }
+  .grid { display: grid; grid-template-columns: 1.6fr 1fr 1.2fr; gap: 3rem; }
+  .tag { font-family: var(--font-display); font-weight: 700; color: var(--coral); margin-top: .75rem; font-size: 1.15rem; }
+  .small { margin-top: .5rem; max-width: 34ch; font-size: .98rem; }
+  h2 { font-size: 1.05rem; color: var(--white); margin-bottom: 1rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+  a { text-decoration: none; }
+  a:hover { color: var(--white); text-decoration: underline; text-decoration-color: var(--coral); text-underline-offset: 4px; }
+  .legal { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.12); font-size: .9rem; }
+  @media (max-width: 780px) { .grid { grid-template-columns: 1fr; gap: 2rem; } }
+</style>

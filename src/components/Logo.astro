@@ -1,0 +1,11 @@
+---
+// onDark = true uses the white/coral logo (for navy backgrounds, e.g. the footer).
+// Default uses the orange/navy logo (for white backgrounds, e.g. the navbar).
+const { onDark = false, height = 56 } = Astro.props;
+const src = onDark ? '/logo-on-dark.png' : '/logo-on-light.png';
+---
+<img src={src} alt="Zilhani Academy" height={height} width={Math.round(height * 990 / 450)} class="logo" style={`height:${height}px;width:auto`} decoding="async" />
+
+<style>
+  .logo { display: block; max-width: 100%; }
+</style>

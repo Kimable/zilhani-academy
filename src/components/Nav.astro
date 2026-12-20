@@ -1,0 +1,69 @@
+---
+import Logo from './Logo.astro';
+const links = [
+  { href: '/pricing', label: 'Pricing' },
+  { href: '/about', label: 'About' },
+  { href: '/homeschooling', label: 'Homeschooling' },
+  { href: '/subjects', label: 'Subjects' },
+  { href: '/contact', label: 'Contact' },
+];
+const path = Astro.url.pathname.replace(/\/$/, '');
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="/" class="brand" aria-label="Zilhani Academy home"><Logo height={54} /></a>
+
+    <button class="menu-btn" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="primary-nav" class="nav" aria-label="Main">
+      <ul>
+        {links.map((l) => (
+          <li><a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a></li>
+        ))}
+      </ul>
+      <a href="/contact" class="btn btn-coral nav-cta">Book a Consultation</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector('.menu-btn');
+  const nav = document.getElementById('primary-nav');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    btn.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
+    nav?.classList.toggle('open', !open);
+  });
+</script>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); border-bottom: 1px solid #e3e8f3; }
+  .bar { display: flex; align-items: center; justify-content: space-between; min-height: 80px; gap: 1.5rem; }
+  .brand { text-decoration: none; }
+  .nav { display: flex; align-items: center; gap: 2rem; }
+  .nav ul { display: flex; gap: 1.75rem; list-style: none; margin: 0; padding: 0; }
+  .nav ul a { text-decoration: none; font-weight: 600; color: var(--ink-soft); padding: .4rem 0; border-bottom: 2px solid transparent; transition: color .15s, border-color .15s; }
+  .nav ul a:hover { color: var(--navy); border-color: var(--coral); }
+  .nav ul a[aria-current='page'] { color: var(--navy); border-color: var(--coral); }
+  .nav-cta { padding: .7rem 1.3rem; font-size: .95rem; }
+
+  .menu-btn { display: none; background: none; border: 0; padding: .6rem; cursor: pointer; }
+  .menu-btn span { display: block; width: 24px; height: 2.5px; background: var(--navy); border-radius: 2px; margin: 5px 0; }
+
+  @media (max-width: 920px) {
+    .menu-btn { display: block; }
+    .nav {
+      position: absolute; top: 100%; left: 0; right: 0;
+      flex-direction: column; align-items: stretch; gap: 1rem;
+      background: var(--white); padding: 1rem 1.25rem 1.5rem;
+      border-bottom: 1px solid #e3e8f3;
+      display: none;
+    }
+    .nav.open { display: flex; }
+    .nav ul { flex-direction: column; gap: .25rem; }
+    .nav ul a { display: block; padding: .8rem 0; font-size: 1.1rem; }
+  }
+</style>

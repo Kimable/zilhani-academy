@@ -1,11 +1,177 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Base from '../layouts/Base.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const stats = [
+  { big: 'Since 2018', text: 'Over 8 years of dedicated Cambridge International (CAIE) expertise' },
+  { big: '100+', text: 'Success stories: students guided toward their academic goals' },
+  { big: '95%', text: 'Pass rate: proven results across levels and subjects' },
+];
+
+const pillars = [
+  { title: 'Truly Personalized Classes', text: 'Every lesson is tailored to the individual learner’s goals, learning style, and current pace, no one-size-fits-all lectures.' },
+  { title: 'Empathetic, Experience-Driven Tutors', text: 'Our tutors know firsthand what it takes to navigate challenging coursework. Shaped by their own learning journeys, they connect with students on a human level and curate the syllabus around each learner’s specific needs.' },
+  { title: 'Globally Benchmarked Teaching', text: 'Great tutors never stop learning. Our team continuously researches, benchmarks, and adapts globally recognized teaching practices so your child always receives world-class instruction.' },
+];
+
+const steps = [
+  { name: 'Primary', text: 'Building curiosity, confidence, and rock-solid foundational skills.' },
+  { name: 'Lower Secondary', text: 'Bridging the gap to exam-level thinking with structured guidance.' },
+  { name: 'IGCSE', text: 'Focused mastery of core concepts, past papers, and exam technique.' },
+  { name: 'A-Level', text: 'Deep analytical coaching to prepare students for university and beyond.' },
+];
 ---
+<Base
+  title="Personalized Cambridge Tuition in Nairobi & Online | Zilhani Academy"
+  description="Personalized Cambridge tuition for Primary, Lower Secondary, IGCSE & A-Level. 95% pass rate since 2018. Online worldwide & in-person in Nairobi."
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1>Personalized Cambridge Tuition That Meets Every Learner Where They Are.</h1>
+        <p class="lead">Expert, empathetic tutoring for Cambridge Primary, Lower Secondary, IGCSE, and A-Level students, available online and in-person across Nairobi</p>
+        <div class="actions">
+          <a class="btn btn-coral" href="/contact">Book a Consultation</a>
+          <a class="btn btn-ghost" href="/pricing">Explore Subjects &amp; Pricing</a>
+        </div>
+      </div>
 
-<Layout>
-	<Welcome />
-</Layout>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 520 520" role="img">
+          <circle cx="360" cy="150" r="130" fill="#ff6551" />
+          <circle cx="360" cy="150" r="130" fill="none" stroke="#ffffff" stroke-opacity=".25" stroke-width="2" transform="translate(18 18)" />
+          <path class="trail" d="M40 470 C 120 470, 140 380, 210 372 S 300 330, 300 270 S 360 220, 440 230" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 16" />
+          <g fill="#26335d" stroke="#ffffff" stroke-width="5">
+            <circle cx="40" cy="470" r="14" />
+            <circle cx="210" cy="372" r="14" />
+            <circle cx="300" cy="270" r="14" />
+          </g>
+          <circle cx="440" cy="230" r="22" fill="#ffffff" />
+          <path d="M429 230l8 8 14-16" fill="none" stroke="#26335d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <p class="art-tag">Learn. Thrive. Have Fun.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <section class="stats" aria-label="Zilhani Academy at a glance">
+    <div class="wrap stats-grid">
+      {stats.map((s) => (
+        <div class="stat">
+          <p class="big">{s.big}</p>
+          <p class="txt">{s.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- WHY ZILHANI -->
+  <section class="why">
+    <div class="wrap why-grid">
+      <div class="why-intro">
+        <h2>Education Built Around the Student, Not the Other Way Around.</h2>
+        <p>Every learner has a unique story, pace, and way of seeing the world. At Zilhani Academy, we don’t force students into a rigid mold. We build learning experiences around their strengths, gently uncover their weaknesses, and give them the tools and confidence to overcome them.</p>
+      </div>
+      <ul class="pillars">
+        {pillars.map((p) => (
+          <li>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- PROGRAMMES -->
+  <section class="programmes">
+    <div class="wrap">
+      <h2>Supporting Every Stage of the Cambridge Journey</h2>
+      <ol class="stairs">
+        {steps.map((s, i) => (
+          <li class={`step step-${i + 1}`}>
+            <h3>{s.name}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="cta">
+    <div class="wrap cta-box">
+      <div>
+        <h2>Ready to Help Your Child Reach Their Full Potential?</h2>
+        <p>Whether you’re looking for in-person support in Nairobi or flexible online classes from anywhere in the world, we’re ready to build a personalized learning plan.</p>
+      </div>
+      <a class="btn btn-navy" href="/contact">Get Started Today</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* HERO */
+  .hero { background: var(--navy); color: var(--white); overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 3rem; align-items: center; padding-block: clamp(3.5rem, 8vw, 7rem); }
+  h1 { font-size: clamp(2.5rem, 5.4vw, 4.4rem); font-weight: 800; }
+  .lead { margin-top: 1.5rem; font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: #d6dcf1; max-width: 52ch; }
+  .actions { margin-top: 2.25rem; display: flex; flex-wrap: wrap; gap: .9rem; }
+  .hero-art { position: relative; }
+  .hero-art svg { width: 100%; height: auto; }
+  .art-tag { position: absolute; left: 0; bottom: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: #d6dcf1; }
+  .trail { animation: drift 2.4s linear infinite; }
+  @keyframes drift { to { stroke-dashoffset: -36; } }
+
+  /* STATS */
+  .stats { background: var(--coral); color: var(--navy-deep); }
+  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .stat { padding: 2.25rem 2rem; border-left: 2px solid rgba(26,36,69,.25); }
+  .stat:first-child { border-left: 0; padding-left: 0; }
+  .big { font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1; letter-spacing: -0.03em; }
+  .txt { margin-top: .6rem; font-weight: 500; max-width: 30ch; }
+
+  /* WHY */
+  .why { padding-block: clamp(4rem, 9vw, 7.5rem); }
+  .why-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  .why-intro { position: sticky; top: 110px; }
+  h2 { font-size: clamp(2rem, 3.8vw, 3.1rem); font-weight: 800; color: var(--navy); }
+  .why-intro p { margin-top: 1.5rem; color: var(--ink-soft); max-width: 56ch; }
+  .pillars { list-style: none; margin: 0; padding: 0; }
+  .pillars li { padding: 2rem 0 2rem 1.75rem; border-left: 4px solid var(--coral); }
+  .pillars li + li { margin-top: .5rem; border-left-color: var(--navy); }
+  .pillars li:nth-child(3) { border-left-color: #9aa7d3; }
+  .pillars h3 { font-size: 1.45rem; color: var(--navy); }
+  .pillars p { margin-top: .6rem; color: var(--ink-soft); }
+
+  /* PROGRAMMES: ascending steps, because the stages really are a sequence */
+  .programmes { background: var(--mist); padding-block: clamp(4rem, 9vw, 7rem) 0; }
+  .programmes h2 { max-width: 18ch; }
+  .stairs { list-style: none; margin: 3.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); align-items: end; }
+  .step { padding: 1.75rem 1.5rem 2rem; color: var(--white); }
+  .step h3 { font-size: 1.5rem; }
+  .step p { margin-top: .7rem; font-size: 1rem; opacity: .95; }
+  .step-1 { background: #9aa7d3; color: var(--navy-deep); min-height: 250px; }
+  .step-2 { background: #6d7db5; min-height: 310px; }
+  .step-3 { background: var(--navy); min-height: 370px; }
+  .step-4 { background: var(--navy-deep); min-height: 430px; border-top: 6px solid var(--coral); }
+
+  /* CTA */
+  .cta { background: var(--coral); padding-block: clamp(3.5rem, 7vw, 5.5rem); }
+  .cta-box { display: grid; grid-template-columns: 1fr auto; gap: 2.5rem; align-items: center; }
+  .cta h2 { color: var(--navy-deep); max-width: 20ch; }
+  .cta p { margin-top: 1rem; color: var(--navy-deep); max-width: 60ch; font-weight: 500; }
+
+  @media (max-width: 900px) {
+    .hero-grid, .why-grid, .cta-box { grid-template-columns: 1fr; }
+    .hero-art { max-width: 380px; }
+    .why-intro { position: static; }
+    .stats-grid { grid-template-columns: 1fr; }
+    .stat, .stat:first-child { border-left: 0; padding: 1.5rem 0; border-top: 2px solid rgba(26,36,69,.2); }
+    .stat:first-child { border-top: 0; }
+    .stairs { grid-template-columns: 1fr; }
+    .step, .step-1, .step-2, .step-3, .step-4 { min-height: 0; }
+    .cta-box .btn { justify-self: start; }
+  }
+</style>
