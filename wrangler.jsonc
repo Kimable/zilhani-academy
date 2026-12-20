@@ -1,5 +1,7 @@
- {
-    "name": "worker-name",
-    "compatibility_date": "2026-12-16",
-    "main": "src/index.ts"
+{
+  "name": "zilhani-academy-astro",
+  "compatibility_date": "2026-12-20",
+  "assets": {
+    "directory": "./dist"
   }
+}
