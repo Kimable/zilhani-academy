@@ -1,0 +1,119 @@
+---
+import Base from '../layouts/Base.astro';
+
+const groups = [
+  {
+    name: 'STEM & Sciences',
+    tone: 'navy',
+    subjects: [
+      { name: 'Mathematics', text: 'Building logical thinking, problem-solving speed, and exam confidence from fundamentals to advanced A-Level concepts.' },
+      { name: 'Physics', text: 'Turning abstract theories into intuitive, real-world understanding with step-by-step problem solving.' },
+      { name: 'Chemistry', text: 'Mastering reactions, equations, and practical analysis through clear, structured guidance.' },
+      { name: 'Biology', text: 'Deepening comprehension of living systems, terminology, and data interpretation.' },
+      { name: 'Computer Science', text: 'Developing computational thinking, coding logic, and core theory for a digital world.' },
+    ],
+  },
+  {
+    name: 'Humanities',
+    tone: 'mist',
+    subjects: [
+      { name: 'Geography', text: 'Connecting physical environments, human systems, and case studies with strong analytical writing.' },
+      { name: 'History', text: 'Cultivating critical source evaluation, historical empathy, and persuasive essay structure.' },
+    ],
+  },
+  {
+    name: 'Business & Commerce',
+    tone: 'coral',
+    subjects: [
+      { name: 'Economics', text: 'Understanding markets, policy, and real-world economic reasoning with clarity.' },
+      { name: 'Business Studies', text: 'Exploring how organizations operate, strategize, and grow using practical examples.' },
+      { name: 'Accounting', text: 'Building accuracy, confidence, and fluency in financial principles and reporting.' },
+    ],
+  },
+];
+---
+<Base
+  title="Subjects | Zilhani Academy"
+  description="Personalized Cambridge tuition across mathematics, sciences, computer science, humanities, and business, from Primary to A-Level."
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <h1>Comprehensive Cambridge Subject Support.</h1>
+      <p class="lead">Personalized tuition across core sciences, mathematics, humanities, technology, and business—spanning Primary, Lower Secondary, IGCSE, and A-Level.</p>
+    </div>
+  </section>
+
+  <!-- SUBJECTS -->
+  {groups.map((g) => (
+    <section class={`group ${g.tone}`}>
+      <div class="wrap group-grid">
+        <h2>{g.name}</h2>
+        <ul>
+          {g.subjects.map((s) => (
+            <li>
+              <h3>{s.name}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="wrap cta-box">
+      <div>
+        <h2>Looking for Support in One Subject—or a Full Cambridge Load?</h2>
+        <p>Every subject is taught by a dedicated tutor who adapts the syllabus to your learner’s specific abilities and goals.</p>
+      </div>
+      <a class="btn btn-navy" href="/contact">Match With a Tutor</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* HERO */
+  .hero { background: var(--navy); color: var(--white); padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+  h1 { font-size: clamp(2.4rem, 5.2vw, 4.2rem); font-weight: 800; max-width: 18ch; }
+  .lead { margin-top: 1.5rem; font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: #d6dcf1; max-width: 58ch; }
+
+  /* GROUPS: one band per category */
+  .group { padding-block: clamp(3rem, 7vw, 5.5rem); }
+  .group-grid { display: grid; grid-template-columns: .8fr 1.4fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  .group h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); font-weight: 800; position: sticky; top: 110px; max-width: 11ch; }
+  .group ul { list-style: none; margin: 0; padding: 0; }
+  .group li { padding-block: 1.6rem; border-top: 2px solid currentColor; }
+  .group li:first-child { padding-top: 1.6rem; }
+  .group li:last-child { padding-bottom: 0; }
+  .group h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); }
+  .group li p { margin-top: .4rem; max-width: 56ch; }
+
+  .navy { background: var(--white); color: var(--navy); }
+  .navy li { border-color: #d5dcee; }
+  .navy li p { color: var(--ink-soft); }
+  .navy h2 { border-left: 5px solid var(--coral); padding-left: 1.1rem; }
+
+  .mist { background: var(--mist); color: var(--navy); }
+  .mist li { border-color: #c9d1e8; }
+  .mist li p { color: var(--ink-soft); }
+  .mist h2 { border-left: 5px solid var(--navy); padding-left: 1.1rem; }
+
+  .coral { background: var(--navy-deep); color: var(--white); }
+  .coral li { border-color: rgba(255,255,255,.2); }
+  .coral li p { color: #d6dcf1; }
+  .coral h2 { color: var(--coral); border-left: 5px solid var(--coral); padding-left: 1.1rem; }
+
+  /* CTA */
+  .cta { background: var(--coral); padding-block: clamp(3.5rem, 7vw, 5.5rem); }
+  .cta-box { display: grid; grid-template-columns: 1fr auto; gap: 2.5rem; align-items: center; }
+  .cta h2 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); font-weight: 800; color: var(--navy-deep); max-width: 22ch; }
+  .cta p { margin-top: 1rem; color: var(--navy-deep); max-width: 60ch; font-weight: 500; }
+
+  @media (max-width: 860px) {
+    .group-grid, .cta-box { grid-template-columns: 1fr; }
+    .group h2 { position: static; max-width: none; }
+    .cta-box .btn { justify-self: start; }
+  }
+</style>

@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+
+const links = [
+  { href: '/subjects', label: 'Browse subjects' },
+  { href: '/pricing', label: 'See pricing' },
+  { href: '/homeschooling', label: 'Homeschooling' },
+  { href: '/contact', label: 'Contact us' },
+];
+---
+<Base
+  title="Page not found | Zilhani Academy"
+  description="The page you were looking for doesn't exist or has moved."
+>
+  <section class="notfound">
+    <div class="wrap grid">
+      <div class="copy">
+        <p class="code">404</p>
+        <h1>This page took a wrong turn.</h1>
+        <p class="lead">The page you’re looking for doesn’t exist or may have moved. Let’s get you back on the path.</p>
+        <a class="btn btn-coral" href="/">Back to Home</a>
+
+        <nav aria-label="Helpful links">
+          <p>Or try one of these:</p>
+          <ul>
+            {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          </ul>
+        </nav>
+      </div>
+
+      <svg class="art" viewBox="0 0 400 400" aria-hidden="true">
+        <circle cx="270" cy="130" r="105" fill="#ff6551" />
+        <path d="M30 360 C 90 360, 110 300, 160 292 S 215 270, 225 235" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 16" />
+        <g fill="#26335d" stroke="#ffffff" stroke-width="5">
+          <circle cx="30" cy="360" r="13" />
+          <circle cx="160" cy="292" r="13" />
+        </g>
+        <!-- the path ends in a question mark instead of a checkmark -->
+        <circle cx="240" cy="205" r="26" fill="#ffffff" />
+        <text x="240" y="217" text-anchor="middle" font-family="Bricolage Grotesque Variable, sans-serif" font-weight="800" font-size="36" fill="#26335d">?</text>
+      </svg>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .notfound { background: var(--navy); color: var(--white); overflow: hidden; min-height: calc(100vh - 80px); display: flex; align-items: center; }
+  .grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 3rem; align-items: center; padding-block: clamp(3rem, 8vw, 6rem); }
+
+  .code { font-family: var(--font-display); font-weight: 800; font-size: clamp(4.5rem, 12vw, 9rem); line-height: .9; letter-spacing: -0.05em; color: var(--coral); }
+  h1 { margin-top: 1rem; font-size: clamp(2rem, 4.2vw, 3.4rem); font-weight: 800; max-width: 16ch; }
+  .lead { margin: 1.25rem 0 2rem; font-size: clamp(1.05rem, 1.5vw, 1.25rem); color: #d6dcf1; max-width: 46ch; }
+
+  nav { margin-top: 2.75rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.2); max-width: 460px; }
+  nav p { font-weight: 600; color: #aab5da; }
+  nav ul { list-style: none; margin: .9rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; }
+  nav a { font-weight: 600; text-decoration-color: var(--coral); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  nav a:hover { color: var(--coral); }
+
+  .art { width: 100%; height: auto; max-width: 380px; justify-self: end; }
+
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; }
+    .art { display: none; }
+  }
+</style>

@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+
+const approach = [
+  { title: 'Tailored Pacing', text: 'We adapt the syllabus to match your child’s natural rhythm, accelerating where they shine and slowing down where they need extra support.' },
+  { title: 'Empathetic Mentorship', text: 'Because homeschooling learners thrive on connection and encouragement, our tutors build genuine rapport rooted in their own learning experiences.' },
+  { title: 'Exam-Ready Confidence', text: 'From Primary foundations to IGCSE and A-Level exam preparation, we guide students systematically toward our 95% pass rate standard.' },
+];
+---
+<Base
+  title="Homeschooling | Zilhani Academy"
+  description="Structured, empathetic, and fully personalized Cambridge tuition for homeschoolers, online worldwide or in-person in Nairobi and its environs."
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Empowering Homeschoolers to Thrive in the Cambridge Curriculum.</h1>
+        <p class="lead">Structured, empathetic, and fully personalized tuition designed specifically for independent learners, online or in-person in Nairobi and its environs.</p>
+        <a class="btn btn-coral" href="/contact">Discuss a Homeschooling Plan</a>
+      </div>
+      <svg class="hero-art" viewBox="0 0 400 400" aria-hidden="true">
+        <circle cx="200" cy="200" r="170" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="2" />
+        <circle cx="200" cy="200" r="115" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="2" />
+        <circle cx="200" cy="200" r="60" fill="#ff6551" />
+        <circle cx="200" cy="30" r="14" fill="#ffffff" />
+        <circle cx="315" cy="200" r="11" fill="#9aa7d3" />
+        <circle cx="116" cy="284" r="11" fill="#ffffff" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- THE ZILHANI APPROACH -->
+  <section class="approach">
+    <div class="wrap">
+      <div class="intro">
+        <h2>You Don’t Have to Do It Alone.</h2>
+        <p>Homeschooling offers incredible freedom, but navigating the Cambridge International (CAIE) syllabus independently can be overwhelming. Zilhani Academy partners with homeschooling families to bring structure, subject-matter expertise, and consistent progress—without sacrificing the flexibility that makes homeschooling great.</p>
+      </div>
+
+      <div class="items">
+        {approach.map((a) => (
+          <div class="item">
+            <h3>{a.title}</h3>
+            <p>{a.text}</p>
+          </div>
+        ))}
+
+        <div class="item delivery">
+          <h3>Flexible Delivery</h3>
+          <p>Choose online classes from anywhere in the world, or physical classes in Nairobi and its environs.</p>
+          <ul>
+            <li><span>Online classes</span><strong>KES 1,000/hr</strong></li>
+            <li><span>Physical classes</span><strong>KES 1,500/hr</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="wrap cta-box">
+      <h2>Build a Homeschool Schedule That Works for Your Family.</h2>
+      <a class="btn btn-navy" href="/contact">Book a Free Homeschool Consultation</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); font-weight: 800; color: var(--navy); }
+
+  /* HERO */
+  .hero { background: var(--navy); color: var(--white); overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 3rem; align-items: center; padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+  h1 { font-size: clamp(2.3rem, 4.8vw, 4rem); font-weight: 800; }
+  .lead { margin: 1.5rem 0 2.25rem; font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: #d6dcf1; max-width: 54ch; }
+  .hero-art { width: 100%; height: auto; max-width: 340px; justify-self: end; }
+
+  /* APPROACH */
+  .approach { padding-block: clamp(4rem, 9vw, 7rem); }
+  .intro { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  .intro h2 { max-width: 12ch; }
+  .intro p { color: var(--ink-soft); max-width: 60ch; }
+
+  .items { margin-top: clamp(2.5rem, 6vw, 4.5rem); display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 3.5rem; }
+  .item { padding-left: 1.5rem; border-left: 4px solid var(--coral); }
+  .item:nth-child(2) { border-left-color: var(--navy); }
+  .item:nth-child(3) { border-left-color: #9aa7d3; }
+  .item h3 { font-size: 1.5rem; color: var(--navy); }
+  .item p { margin-top: .6rem; color: var(--ink-soft); max-width: 46ch; }
+
+  .delivery { border-left-color: var(--navy-deep); }
+  .delivery ul { list-style: none; margin: 1.25rem 0 0; padding: 0; max-width: 420px; background: var(--mist); border-radius: var(--radius); }
+  .delivery li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1rem 1.25rem; }
+  .delivery li + li { border-top: 1px solid #d5dcee; }
+  .delivery li span { color: var(--ink-soft); font-weight: 500; }
+  .delivery li strong { font-family: var(--font-display); font-size: 1.2rem; color: var(--navy); white-space: nowrap; }
+
+  /* CTA */
+  .cta { background: var(--coral); padding-block: clamp(3.5rem, 7vw, 5.5rem); }
+  .cta-box { display: grid; grid-template-columns: 1fr auto; gap: 2.5rem; align-items: center; }
+  .cta h2 { color: var(--navy-deep); max-width: 22ch; }
+
+  @media (max-width: 860px) {
+    .hero-grid, .intro, .items, .cta-box { grid-template-columns: 1fr; }
+    .hero-art { display: none; }
+    .cta-box .btn { justify-self: start; }
+  }
+</style>

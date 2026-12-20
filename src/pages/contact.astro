@@ -1,0 +1,202 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Add your Web3Forms access key as PUBLIC_WEB3FORMS_KEY in a .env file
+// (and in Cloudflare Pages > Settings > Environment variables).
+// Web3Forms keys are designed to be public, so this is safe in the page.
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? 'YOUR_ACCESS_KEY_HERE';
+
+const levels = ['Primary', 'Lower Secondary', 'IGCSE', 'A-Level'];
+---
+<Base
+  title="Contact | Zilhani Academy"
+  description="Book a consultation with Zilhani Academy. Tell us about your learner's level, subjects, and goals, and we'll recommend a tailored Cambridge tuition plan."
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <h1>Let’s Talk About Your Learner.</h1>
+      <p class="lead">Tell us about their level, subjects, and goals, and we’ll recommend a tailored tuition plan.</p>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="wrap contact-grid">
+      <!-- FORM -->
+      <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value={accessKey} />
+        <input type="hidden" name="subject" value="New consultation request from zilhaniacademy.com" />
+        <input type="hidden" name="from_name" value="Zilhani Academy Website" />
+        <!-- Honeypot: real visitors never see or fill this -->
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required />
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="phone">Phone / WhatsApp <span class="opt">(optional)</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="level">Learner’s level</label>
+          <select id="level" name="level" required>
+            <option value="" disabled selected>Select a level</option>
+            {levels.map((l) => <option value={l}>{l}</option>)}
+          </select>
+        </div>
+
+        <fieldset class="field">
+          <legend>Preferred format</legend>
+          <div class="choices">
+            <label class="choice">
+              <input type="radio" name="preference" value="Online" required />
+              <span>Online</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="preference" value="In-person" />
+              <span>In-person (Nairobi)</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="6" required placeholder="Subjects, goals, and anything else we should know"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-navy" id="submit-btn">Send Message</button>
+        <p id="form-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- DETAILS -->
+      <aside>
+        <h2>Prefer to reach out directly?</h2>
+        <ul>
+          <li>
+            <span>Email</span>
+            <a href="mailto:hello@zilhaniacademy.com">hello@zilhaniacademy.com</a>
+          </li>
+          <li>
+            <span>Phone</span>
+            <a href="tel:+254799558880">0799 558880</a>
+          </li>
+          <li>
+            <span>Where</span>
+            <p>In-person across Nairobi and its environs, and online worldwide.</p>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const status = document.getElementById('form-status');
+  const btn = document.getElementById('submit-btn') as HTMLButtonElement | null;
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    if (!status || !btn) return;
+
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    status.className = '';
+    status.textContent = '';
+
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form),
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        form.reset();
+        status.className = 'ok';
+        status.textContent = 'Thank you! Your message has been sent. We’ll be in touch shortly.';
+      } else {
+        throw new Error(data.message || 'Request failed');
+      }
+    } catch {
+      status.className = 'err';
+      status.textContent = 'Your message didn’t send. Please try again, or email hello@zilhaniacademy.com.';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Send Message';
+    }
+  });
+</script>
+
+<style>
+  /* HERO */
+  .hero { background: var(--navy); color: var(--white); padding-block: clamp(3.5rem, 8vw, 6rem); }
+  h1 { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 800; max-width: 16ch; }
+  .lead { margin-top: 1.25rem; font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: #d6dcf1; max-width: 52ch; }
+
+  /* LAYOUT */
+  .contact { padding-block: clamp(3.5rem, 8vw, 6rem); }
+  .contact-grid { display: grid; grid-template-columns: 1.4fr .8fr; gap: clamp(2.5rem, 7vw, 6rem); align-items: start; }
+
+  /* FORM */
+  form { display: grid; gap: 1.5rem; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .field { display: grid; gap: .5rem; border: 0; padding: 0; margin: 0; min-width: 0; }
+  label, legend { font-weight: 700; color: var(--navy); font-size: .98rem; padding: 0; }
+  .opt { font-weight: 500; color: var(--ink-soft); }
+
+  input[type='text'], input[type='email'], input[type='tel'], select, textarea {
+    width: 100%; font: inherit; color: var(--ink);
+    padding: .9rem 1rem; background: var(--white);
+    border: 2px solid #c9d1e8; border-radius: 12px;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  textarea { resize: vertical; min-height: 140px; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 4px rgba(255,101,81,.35); }
+  input:user-invalid, select:user-invalid, textarea:user-invalid { border-color: #c0392b; }
+  select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5l6 6 6-6' fill='none' stroke='%2326335d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; }
+
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: .5rem; }
+  .choice { position: relative; display: block; cursor: pointer; font-weight: 600; }
+  .choice input { position: absolute; opacity: 0; inset: 0; }
+  .choice span { display: block; padding: .9rem 1rem; border: 2px solid #c9d1e8; border-radius: 12px; text-align: center; color: var(--ink-soft); transition: background-color .15s, border-color .15s, color .15s; }
+  .choice:hover span { border-color: var(--navy); }
+  .choice input:checked + span { background: var(--navy); border-color: var(--navy); color: var(--white); }
+  .choice input:focus-visible + span { outline: 3px solid var(--coral); outline-offset: 3px; }
+
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  #submit-btn { justify-self: start; cursor: pointer; }
+  #submit-btn:disabled { opacity: .65; cursor: progress; }
+  #form-status { min-height: 1.5em; font-weight: 600; }
+  #form-status.ok { color: #1c7a4a; }
+  #form-status.err { color: #c0392b; }
+
+  /* DETAILS */
+  aside { background: var(--mist); padding: clamp(1.75rem, 3vw, 2.5rem); border-radius: var(--radius); border-top: 6px solid var(--coral); }
+  aside h2 { font-size: 1.6rem; color: var(--navy); }
+  aside ul { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1.4rem; }
+  aside li span { display: block; font-size: .9rem; font-weight: 700; color: var(--ink-soft); margin-bottom: .2rem; }
+  aside a { font-weight: 700; color: var(--navy); text-decoration-color: var(--coral); text-underline-offset: 4px; text-decoration-thickness: 2px; word-break: break-word; }
+  aside p { color: var(--ink); }
+
+  @media (max-width: 860px) {
+    .contact-grid { grid-template-columns: 1fr; }
+    aside { order: -1; }
+  }
+  @media (max-width: 560px) {
+    .row, .choices { grid-template-columns: 1fr; }
+  }
+</style>

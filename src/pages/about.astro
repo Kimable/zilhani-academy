@@ -1,0 +1,146 @@
+---
+import Base from '../layouts/Base.astro';
+
+const tutors = [
+  { title: 'Empathetic, Lived Understanding', text: 'Our tutors are shaped by their own learning journeys. Because they know what struggling with a concept actually feels like, they meet students with patience, respect, and a curated syllabus tailored to the learner’s real experiences.' },
+  { title: 'Strengths-Led, Weakness-Aware Teaching', text: 'We lean into what a student already does well to build momentum, then diagnose gaps early and turn them into strengths.' },
+  { title: 'Daily Growth & Global Benchmarking', text: 'Great educators never stand still. Our tutors research, benchmark, and adapt globally recognized teaching and learning practices every day so every session stays current and effective.' },
+];
+
+const metrics = [
+  { metric: 'Since 2018', meaning: 'Years of focused Cambridge (CAIE) tuition' },
+  { metric: '100+ Learners', meaning: 'Students guided through coursework and exams' },
+  { metric: '95% Pass Rate', meaning: 'Consistent outcomes across levels and subjects' },
+  { metric: '10 Core Subjects', meaning: 'STEM, humanities, and business coverage' },
+];
+---
+<Base
+  title="About Us | Zilhani Academy"
+  description="Since 2018, Zilhani Academy has helped Cambridge International (CAIE) learners build confidence, overcome academic hurdles, and reach their full potential."
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <h1>Empathy First. Rigor Always.</h1>
+      <p class="lead">Since 2018, Zilhani Academy has helped Cambridge International (CAIE) learners build confidence, overcome academic hurdles, and reach their full potential.</p>
+    </div>
+  </section>
+
+  <!-- OUR STORY -->
+  <section class="story">
+    <div class="wrap story-grid">
+      <h2>Built on Experience—Not Just Textbooks</h2>
+      <div class="story-body">
+        <p>Zilhani Academy began in 2018 with a straightforward conviction: students thrive when they are understood before they are tested. Over the years, we’ve supported more than 100 students—maintaining a 95% pass rate—across Primary, Lower Secondary, IGCSE, and A-Level.</p>
+        <p>Many of our learners arrive after feeling left behind by fast-paced classrooms or rigid schedules.</p>
+        <p class="pull">We exist to change that narrative.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT SETS OUR TUTORS APART -->
+  <section class="tutors">
+    <div class="wrap">
+      <h2>What Sets Our Tutors Apart</h2>
+      <ul>
+        {tutors.map((t) => (
+          <li>
+            <h3>{t.title}</h3>
+            <p>{t.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- NUMBERS AT A GLANCE -->
+  <section class="numbers">
+    <div class="wrap">
+      <h2>Numbers at a Glance</h2>
+      <table>
+        <thead>
+          <tr><th scope="col">Metric</th><th scope="col">What It Means</th></tr>
+        </thead>
+        <tbody>
+          {metrics.map((m) => (
+            <tr>
+              <th scope="row">{m.metric}</th>
+              <td>{m.meaning}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="wrap cta-box">
+      <div>
+        <h2>Let’s Meet Your Learner Where They Are</h2>
+        <p>Start with a conversation about your child’s goals, subjects, and preferred learning format.</p>
+      </div>
+      <a class="btn btn-navy" href="/contact">Book a Consultation</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); font-weight: 800; color: var(--navy); }
+
+  /* HERO */
+  .hero { background: var(--navy); color: var(--white); padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+  h1 { font-size: clamp(2.6rem, 5.6vw, 4.6rem); font-weight: 800; max-width: 14ch; }
+  .lead { margin-top: 1.5rem; font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: #d6dcf1; max-width: 56ch; }
+
+  /* STORY */
+  .story { padding-block: clamp(4rem, 9vw, 7rem); }
+  .story-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  .story-grid h2 { position: sticky; top: 110px; max-width: 14ch; }
+  .story-body { display: grid; gap: 1.25rem; color: var(--ink-soft); }
+  .story-body p { max-width: 60ch; }
+  .pull {
+    margin-top: 1rem; padding-left: 1.5rem; border-left: 5px solid var(--coral);
+    font-family: var(--font-display); font-weight: 800; font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+    line-height: 1.15; letter-spacing: -0.02em; color: var(--navy);
+  }
+
+  /* TUTORS */
+  .tutors { background: var(--mist); padding-block: clamp(4rem, 9vw, 7rem); }
+  .tutors ul { list-style: none; margin: 3rem 0 0; padding: 0; }
+  .tutors li {
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(1rem, 5vw, 4rem);
+    padding-block: 2.25rem; border-top: 2px solid #c9d1e8;
+  }
+  .tutors li:last-child { border-bottom: 2px solid #c9d1e8; }
+  .tutors h3 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); color: var(--navy); }
+  .tutors li p { color: var(--ink-soft); max-width: 58ch; }
+
+  /* NUMBERS */
+  .numbers { background: var(--navy-deep); color: var(--white); padding-block: clamp(4rem, 9vw, 7rem); }
+  .numbers h2 { color: var(--white); }
+  table { width: 100%; border-collapse: collapse; margin-top: 2.5rem; text-align: left; }
+  thead th { padding: 0 0 .9rem; font-size: .95rem; font-weight: 600; color: #aab5da; border-bottom: 2px solid var(--coral); }
+  tbody th, tbody td { padding: 1.6rem 0; border-bottom: 1px solid rgba(255,255,255,.16); vertical-align: baseline; }
+  tbody th { width: 46%; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.7rem, 3.4vw, 2.7rem); letter-spacing: -0.03em; color: var(--coral); padding-right: 1.5rem; }
+  tbody td { font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: #e4e8f6; }
+
+  /* CTA */
+  .cta { background: var(--coral); padding-block: clamp(3.5rem, 7vw, 5.5rem); }
+  .cta-box { display: grid; grid-template-columns: 1fr auto; gap: 2.5rem; align-items: center; }
+  .cta h2 { color: var(--navy-deep); max-width: 20ch; }
+  .cta p { margin-top: 1rem; color: var(--navy-deep); max-width: 60ch; font-weight: 500; }
+
+  @media (max-width: 860px) {
+    .story-grid, .tutors li, .cta-box { grid-template-columns: 1fr; }
+    .story-grid h2 { position: static; }
+    .tutors li { gap: .75rem; }
+    tbody th { width: 52%; }
+    .cta-box .btn { justify-self: start; }
+  }
+  @media (max-width: 520px) {
+    tbody tr { display: block; padding: 1.25rem 0; border-bottom: 1px solid rgba(255,255,255,.16); }
+    tbody th, tbody td { display: block; width: auto; padding: 0; border: 0; }
+    tbody td { margin-top: .35rem; }
+  }
+</style>
